@@ -5727,7 +5727,7 @@ function oX({ cat: e }) {
         }),
       }),
       (0, k.jsxs)("div", {
-        className: "mt-4 grid gap-2 sm:grid-cols-[1fr_auto_auto]",
+        className: "flick-shop-filters mt-4 grid gap-2 sm:grid-cols-[1fr_auto_auto]",
         children: [
           (0, k.jsxs)("label", {
             className: "relative block",
@@ -5815,28 +5815,32 @@ function oX({ cat: e }) {
                   }),
                 ],
               }),
-            ],
-          }),
-        ],
-      }),
-      (0, k.jsxs)("label", {
-        className: "flick-condition-filter",
-        htmlFor: "shop-condition",
-        children: [
-          (0, k.jsx)("span", { children: t("device.condition") }),
-          (0, k.jsx)("select", {
-            id: "shop-condition",
-            value: deviceCondition,
-            onChange: (event) => setDeviceCondition(event.target.value),
-            children: [
-              (0, k.jsx)("option", {
-                value: "all",
-                children: t("device.allConditions"),
-              }),
-              (0, k.jsx)("option", { value: "new", children: t("device.new") }),
-              (0, k.jsx)("option", {
-                value: "used",
-                children: t("device.used"),
+              // Device condition: same look as the brand and sort lists.
+              (0, k.jsxs)("label", {
+                className: "flick-condition-filter block",
+                children: [
+                  (0, k.jsx)("span", {
+                    className: "sr-only",
+                    children: t("device.condition"),
+                  }),
+                  (0, k.jsxs)("select", {
+                    id: "shop-condition",
+                    value: deviceCondition,
+                    onChange: (event) => setDeviceCondition(event.target.value),
+                    className: t0(oJ, "w-full"),
+                    children: [
+                      (0, k.jsx)("option", {
+                        value: "all",
+                        children: t("device.allConditions"),
+                      }),
+                      (0, k.jsx)("option", { value: "new", children: t("device.new") }),
+                      (0, k.jsx)("option", {
+                        value: "used",
+                        children: t("device.used"),
+                      }),
+                    ],
+                  }),
+                ],
               }),
             ],
           }),

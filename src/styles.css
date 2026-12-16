@@ -4136,3 +4136,17 @@ html[dir="rtl"] .flick-status{justify-content:flex-end}
     font-size: 16px !important;
   }
 }
+
+/* Shop filters: the device-condition list sits with the brand and sort lists.
+   Phones: brand and sort side by side, condition full width under them.
+   Wider screens: search, then the three lists on one row. */
+@media (width < 640px) {
+  .flick-condition-filter {
+    grid-column: 1 / -1;
+  }
+}
+@media (width >= 640px) {
+  .flick-shop-filters {
+    grid-template-columns: 1fr auto auto auto;
+  }
+}

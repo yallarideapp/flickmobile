@@ -477,3 +477,13 @@ screen. Fix: every field is 16px on touch screens and under 768px (end of
 `src/styles.css`); computers keep 14–15px. Checked in a phone-sized browser: no
 field under 16px on the shop, maintenance, tracking and all admin tabs, no
 sideways overflow. Not checked on a real iPhone from here.
+
+## 2026-12-16 — shop: device-condition list matches the other filters
+
+The "حالة الجهاز" list on the shop page was an unstyled gray box under the
+filters. It now sits inside the filter grid with the same style as the brand and
+sort lists (`.flick-condition-filter`, `.flick-shop-filters`): phones show brand
+and sort side by side and condition full width below; from 640px all three share
+the search row. Its label is screen-reader only, like the others.
+Open point: no catalog device has a condition set (`variant.condition`), so
+choosing "جديد" or "مستعمل" lists nothing until conditions are entered.
