@@ -4124,3 +4124,15 @@ html[dir="rtl"] .flick-status{justify-content:flex-end}
 .flick-share-device:hover{border-color:#fdf402;background:#222119}
 .flick-share-device:focus-visible{outline:3px solid #fdf402;outline-offset:3px}
 .flick-share-device-icon{width:17px;height:17px;flex:none;color:#fdf402}
+
+/* iPhone Safari zooms the whole page in when a field's text is smaller than
+   16px, and stays zoomed after typing: the header logo gets cut at the edge and
+   the bottom bar slides off the screen. So every field is 16px on phones and
+   touch screens (computers keep the smaller sizes). */
+@media (pointer: coarse), (width < 768px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

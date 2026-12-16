@@ -465,3 +465,15 @@ Pages look the same (screenshot diff ≈ 0); scrolling the shop had no slow fram
 On computers the FLiCK badge sits above the banner title in both languages, lined
 up with the title's start edge (right edge in Arabic, left edge in English), at
 the same size (`--flick-badge`). The Arabic "beside the title" placement is gone.
+
+## 2026-12-16 — iPhone Safari: page zoomed after typing, bottom bar slid off
+
+Report from an iPhone (Safari): after typing in "تتبع طلب صيانة" the bottom bar
+was half off the screen and the header logo was cut at the edge. Cause: the
+fields were 14–15px, and iPhone Safari zooms the page by 16/field-size (1.067×
+here, matching the screenshot) when such a field is focused, then stays zoomed;
+fixed bars keep their place in the un-zoomed layout, so they fall outside the
+screen. Fix: every field is 16px on touch screens and under 768px (end of
+`src/styles.css`); computers keep 14–15px. Checked in a phone-sized browser: no
+field under 16px on the shop, maintenance, tracking and all admin tabs, no
+sideways overflow. Not checked on a real iPhone from here.

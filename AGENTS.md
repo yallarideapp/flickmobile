@@ -43,6 +43,11 @@
 - Link preview image is `assets/share.jpg`; rebuild it with
   `node scripts/make-share-image.mjs` after changing the banner, then bump `?v=`
   in the og:image tag in `src/shell.html`.
+- Form fields (input, select, textarea) must be at least 16px on phones: iPhone
+  Safari zooms the whole page in on a smaller field and stays zoomed, which cuts
+  the header logo and pushes the bottom bar off screen. The rule at the end of
+  `src/styles.css` (`pointer: coarse` or under 768px) covers every field; do not
+  remove it or add `maximum-scale` to the viewport tag instead.
 - Device pictures on the site are the cut-outs in `assets/products/cut/<device>.webp`
   (`src/app-core.js` → `eE`). After changing a sprite sheet in `assets/products/`,
   run `python3 scripts/cut-product-images.py`. Never point the site back at the
