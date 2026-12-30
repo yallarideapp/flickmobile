@@ -487,3 +487,11 @@ and sort side by side and condition full width below; from 640px all three share
 the search row. Its label is screen-reader only, like the others.
 Open point: no catalog device has a condition set (`variant.condition`), so
 choosing "جديد" or "مستعمل" lists nothing until conditions are entered.
+
+## 2026-12-30 — the portable site installs on a phone
+
+`web-app/` holds the card, icons, steps and offline helper; `addPhoneApp` in
+`scripts/build.mjs` puts them into `dist/demo` only. A strip before the footer of
+the home page and a line on the other pages open the steps, and `?app` in the
+address opens them at once. The helper always asks the network first and never
+keeps the admin. The Worker build is unchanged. Not checked on a real iPhone.

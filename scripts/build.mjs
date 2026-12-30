@@ -71,13 +71,15 @@ for (const mode of ["demo", "live"]) {
     "</body>",
     '<noscript><p style="padding:2rem;text-align:center">فعّل JavaScript لاستخدام السلة والإدارة. Enable JavaScript to use checkout and administration.</p></noscript></body>',
   );
+  // The portable site installs on a phone from the browser. The Worker copy serves its own addresses and does not carry it.
+  if (mode === "demo") html = await addPhoneApp(destination, html);
   await writeFile(path.join(destination, "index.html"), html);
   if (mode === "demo") await writeDeviceSharePages(destination);
   await writeFile(
     path.join(destination, "robots.txt"),
     "User-agent: *\nDisallow: /\n",
   );
-  const publicFiles = ["index.html", "robots.txt", "assets/**", ...(mode === "demo" ? ["p/**", "en/**"] : [])];
+  const publicFiles = ["index.html", "robots.txt", "assets/**", ...(mode === "demo" ? ["p/**", "en/**", "app/**", "app.webmanifest", "web-app.js", "web-app.css", "sw.js"] : [])];
   await writeFile(
     path.join(destination, "publication-manifest.json"),
     JSON.stringify(
@@ -160,4 +162,23 @@ async function writeDeviceSharePages(destination) {
       await writeFile(path.join(destination, folder, "index.html"), page);
     }
   }
+}
+
+// The card, the icons, the steps and the offline helper from web-app/, with the list of files the phone keeps.
+async function addPhoneApp(destination, html) {
+  const from = path.join(root, "web-app");
+  for (const item of ["app", "app.webmanifest", "web-app.js", "web-app.css"]) await cp(path.join(from, item), path.join(destination, item), { recursive: true });
+  const stamp = createHash("sha256").update(await readFile(path.join(from, "web-app.js"))).update(await readFile(path.join(from, "web-app.css"))).digest("hex").slice(0, 8);
+  const head = `<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="app/app-180.png">
+<meta name="apple-mobile-web-app-title" content="FLiCK">
+<link rel="stylesheet" href="web-app.css?v=${stamp}">
+<script src="web-app.js?v=${stamp}" defer data-key="flickmobile" data-ar="فليك موبايل" data-en="FLiCK Mobile" data-icon="app/app-192.png"></script>
+`;
+  html = html.replace("</head>", () => `${head}</head>`);
+  const files = [...new Set(["./", "app.webmanifest", "app/app-192.png", ...[...html.matchAll(/(?:src|href)="([^":]+\.(?:js|css)(?:\?[^"]*)?)"/g)].map((m) => m[1])])];
+  const build = createHash("sha256").update(html).digest("hex").slice(0, 10);
+  const helper = await readFile(path.join(from, "sw.js"), "utf8");
+  await writeFile(path.join(destination, "sw.js"), helper.replace("__BUILD__", build).replace("__FILES__", () => JSON.stringify(files)));
+  return html;
 }
